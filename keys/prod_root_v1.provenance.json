@@ -1,0 +1,8 @@
+{
+  "alg": "Ed25519",
+  "created": "2026-12-23T14:39:05Z",
+  "generated_by": "this session (build_bundle.py)",
+  "key": "prod_root_v1",
+  "note": "self-generated root: not yet the user's production trust anchor until custody is transferred and the root is published",
+  "private_key_location": "outside the bundle; custody folder (see the release notes)"
+}

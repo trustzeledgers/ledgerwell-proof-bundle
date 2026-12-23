@@ -1,0 +1,12 @@
+{
+  "data": "seals/polymarket_history.json (200 resolved binary markets)",
+  "name": "polymarket_points_gate",
+  "prediction": {
+    "axis": "w = price-observation count (activity proxy), y = (p_final - y)^2",
+    "model": "A/w + B floor",
+    "note": "unique trader counts are unavailable in the pulled data; this is a proxy and will be labeled so",
+    "tau": 0.3
+  },
+  "sealed_at": "2026-12-23T14:36:58Z",
+  "sha256": "70153918ea34373b5e5a34bbeaa7a67bb3a60c4e9a6387d93ae96f0fe189d127"
+}

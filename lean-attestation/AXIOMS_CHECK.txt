@@ -1,0 +1,40 @@
+AXIOMS_CHECK - verbatim #print axioms records for the boundary/verdict soundness theorems
+
+Toolchain: leanprover/lean4:v4.36.0 (Lean 4.36, lake 5.0.0-src)
+Source: trust/AXIOM_AUDIT.log, header "Lean commit abac52b559 + working tree, 2026-12-17T21:20:49Z"
+Provenance: recorded compiler lines from that audit. NOT re-run in this session: a fresh
+`lake env lean` import failed on a missing Mathlib private .olean in the local .lake, and no
+rebuild was performed. Lines below are copied verbatim from the log.
+
+AXIOMS CriticalPoint CriticalPoint.belowTau_ne_criticalPoint [Quot.sound, propext]
+AXIOMS CriticalPoint CriticalPoint.belowTau_ne_certifiedNo [Quot.sound, propext]
+AXIOMS CriticalPoint CriticalPoint.wall_unreachable [Classical.choice, Quot.sound, propext]
+AXIOMS CriticalPoint CriticalPoint.engine_link [Quot.sound, propext]
+AXIOMS TwoWindow TwoWindow.verdict_stage [Quot.sound, propext]
+AXIOMS TwoWindow TwoWindow.criticalPoint_iff [Classical.choice, Quot.sound, propext]
+AXIOMS TwoResource TwoResource.verdict_stage [Quot.sound, propext]
+AXIOMS TwoResource TwoResource.verdict_neg [Quot.sound, propext]
+AXIOMS BetweenFooting BetweenFooting.verdict_perKey [Classical.choice, Quot.sound, propext]
+AXIOMS BetweenFooting BetweenFooting.criticalPoint_iff [Classical.choice, Quot.sound, propext]
+AXIOMS Compose Compose.critical_resolves_by_conversion [Classical.choice, Quot.sound, propext]
+AXIOMS Equilibrium Equilibrium.declared_floor_no_critical_point [Classical.choice, Quot.sound, propext]
+AXIOMS SCRVPrediction SCRVPrediction.verdict_unit_free [Classical.choice, Quot.sound, propext]
+AXIOMS SCRVPrediction SCRVPrediction.receipt_unit_free [Classical.choice, Quot.sound, propext]
+AXIOMS TattaaffiiRealized TattaaffiiRealized.engine_critical_point_is_between [Classical.choice, Quot.sound, propext]
+AXIOMS LayeredDefence LayeredDefence.tampered_verdict_rejected [Classical.choice, Quot.sound, propext]
+AXIOMS LayeredDefence LayeredDefence.tampered_verdict_blocks_stack [Classical.choice, Quot.sound, propext]
+AXIOMS FloorValidity FloorValidity.gate_false_never_no [propext]
+AXIOMS FloorValidity FloorValidity.gate_false_never_cp [propext]
+AXIOMS FloorValidity FloorValidity.gate_only_withdraws [propext]
+AXIOMS FloorValidity FloorValidity.gate_idempotent [propext]
+AXIOMS EngineRules EngineRules.floorVerdict_eq_R [Classical.choice, Quot.sound, propext]
+AXIOMS FloorLemma FloorLemma.risk_decomp [Classical.choice, Quot.sound, propext]
+AXIOMS FloorLemma FloorLemma.floor_le_risk [Classical.choice, Quot.sound, propext]
+
+Audit-wide (all 5,828 AXIOMS lines in the log):
+  axiom sets observed: [none] 2871; [Classical.choice, Quot.sound, propext] 1977;
+  [Quot.sound, propext] 592; [propext] 277; [Quot.sound] 1.
+  sorryAx: 0. Custom or compiler-trust axioms: 0.
+
+STATUS: VERIFIED_STANDARD_AXIOMS_ONLY (recorded audit; the three standard axioms
+propext, Classical.choice, Quot.sound, and no others)

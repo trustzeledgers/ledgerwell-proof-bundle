@@ -1,0 +1,52 @@
+{
+  "receipt": {
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "name": "manifold_volume",
+    "provenance": "sealed-rail-run",
+    "result": {
+      "A": 0.2880904309388141,
+      "B": 0.13354581042523037,
+      "B_ci": [
+        0.12476826878553676,
+        0.14234040889367444
+      ],
+      "anti_tbc_separates": true,
+      "convertible_fraction": 0.00860202345711376,
+      "engine_version": "0.1.3",
+      "estimand": "Manifold resolved binary squared error vs market volume (n=999)",
+      "floor_boundary": "NO-RECEIPT",
+      "floor_validity": "false (residual carries recoverable structure)",
+      "input_sha256": "b7e069e4b4ab15782456b2af24bfd6ed9325352f3d2828ba2923d9b756e70f3b",
+      "n": 991,
+      "notes": [
+        "anti-TBC: fitted A 0.2881 sits above the shuffle-null gate (0.002028 + 2x0.04099)",
+        "P4 floor-validity: false (residual carries recoverable structure) - residual-structure z=10.74 (uncertain>4, false>6); B window-drift ratio=18.52 (context only, not a trigger)",
+        "CERTIFIED-NO -> CALIBRATE (P4): the structure gate detected a false floor; the verdict is unearned until a richer model shows the residual is incompressible",
+        "floor boundary: NO-RECEIPT"
+      ],
+      "predicted_B": null,
+      "sqrtB": 0.3654392020914428,
+      "verdict": "CALIBRATE"
+    },
+    "seal": {
+      "file": "seals/manifold_volume.seal.json",
+      "sha256": "be5d59337745cd431edfb7cea249cf61ae8b850009a48e3e10f02d2ff35743ef"
+    },
+    "source": {
+      "raw_result_sha256": "35f4eed515913e3be133254773c4a882c1b00ffcf829606205185d6b3736e08f",
+      "result": "seals/manifold_volume_gate.result.json: taus.0.3.result"
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "842385616c3cb9ce170fc2e08cb02356eb17416a34e4b3822fd80506e23676ae9de5fdf77711cd92355b60a3b537566a275979abffdd760a4bac910c7ce89008"
+  }
+}

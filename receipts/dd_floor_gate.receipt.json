@@ -1,0 +1,103 @@
+{
+  "receipt": {
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "name": "dd_floor_gate",
+    "provenance": "sealed-rail-run",
+    "result": {
+      "credit": {
+        "A": -30.279037476197175,
+        "B": 0.4856093502386039,
+        "B_ci": [
+          0.38815711351145205,
+          0.5791864398671661
+        ],
+        "anti_tbc_separates": false,
+        "convertible_fraction": -0.00011159860083967868,
+        "engine_version": "0.1.3",
+        "estimand": "tokenized private-credit pool 180d TVL drawdown vs TVL",
+        "floor_boundary": "NO-RECEIPT",
+        "floor_validity": "real (structureless residual)",
+        "input_sha256": "a2be06bcf258b6e05aca65794df297edd5e80571ee04b53e3f34198ad49913e2",
+        "n": 53,
+        "notes": [
+          "anti-TBC: fitted A -30.28 sits below the shuffle-null gate (17.96 + 2x3239)",
+          "P4 floor-validity: real (structureless residual) - residual-structure z=0.55 (uncertain>4, false>6); B window-drift ratio=1.20 (context only, not a trigger)",
+          "floor boundary: NO-RECEIPT"
+        ],
+        "predicted_B": null,
+        "sqrtB": 0.6968567645065978,
+        "verdict": "CERTIFIED-NO"
+      },
+      "credit_predicted_from_tbill": {
+        "A": -30.279037476197175,
+        "B": 0.4856093502386039,
+        "B_ci": [
+          0.38815711351145205,
+          0.5791864398671661
+        ],
+        "anti_tbc_separates": false,
+        "convertible_fraction": -0.00011159860083967868,
+        "engine_version": "0.1.3",
+        "estimand": "credit drawdown vs TVL, predicted from the T-bill family floor",
+        "floor_boundary": "OK",
+        "floor_validity": "real (structureless residual)",
+        "input_sha256": "a2be06bcf258b6e05aca65794df297edd5e80571ee04b53e3f34198ad49913e2",
+        "n": 53,
+        "notes": [
+          "anti-TBC: fitted A -30.28 sits below the shuffle-null gate (17.96 + 2x3239)",
+          "P4 floor-validity: real (structureless residual) - residual-structure z=0.55 (uncertain>4, false>6); B window-drift ratio=1.20 (context only, not a trigger)",
+          "E233 receipt: floor PREDICTED from structure 0.397, data-fit 0.4856, rel gap 18.2% <= 25% -> a PREDICTED floor, not merely fitted",
+          "floor boundary: OK"
+        ],
+        "predicted_B": 0.3970084834648227,
+        "sqrtB": 0.6968567645065978,
+        "verdict": "CERTIFIED-NO"
+      },
+      "e233_note": "boundary OK on the predicted call: T-bill B 0.3970 predicted credit B 0.4856, rel gap 18.2% <= 25%",
+      "tbill": {
+        "A": 9136.247946383639,
+        "B": 0.3970084834648227,
+        "B_ci": [
+          0.2784263177139795,
+          0.5362828017504688
+        ],
+        "anti_tbc_separates": false,
+        "convertible_fraction": 0.0020043648164687045,
+        "engine_version": "0.1.3",
+        "estimand": "tokenized T-bill pool 180d TVL drawdown vs TVL",
+        "floor_boundary": "NO-RECEIPT",
+        "floor_validity": "real (structureless residual)",
+        "input_sha256": "0eed94af650d220aa7a7180e139ac94b7836ee280d0fa9b54713f609d5645dcc",
+        "n": 21,
+        "notes": [
+          "anti-TBC: fitted A 9136 sits below the shuffle-null gate (571.7 + 2x4299)",
+          "P4 floor-validity: real (structureless residual) - residual-structure z=-0.54 (uncertain>4, false>6); B window-drift ratio=3.96 (context only, not a trigger)",
+          "floor boundary: NO-RECEIPT"
+        ],
+        "predicted_B": null,
+        "sqrtB": 0.6300860921055333,
+        "verdict": "CERTIFIED-NO"
+      }
+    },
+    "seal": {
+      "file": "seals/dd_floor_gate.seal.json",
+      "sha256": "494466bfd54b78cff6196e47f5fde20cdf9c393d3692cf156e85afca0eb6624f"
+    },
+    "source": {
+      "raw_result_sha256": "550fe29b191dd08d89af245d81099642201bacd4249f794038f1b6aac3cbb485",
+      "result": "seals/dd_floor_gate.result.json: calls.*.result"
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "2fe0f455ccbee335c49f9f48dacdf33db3b310a4880a9e91e2bf6a5c072170d8418fa22734c4c6c7192a19468d25955a0049902d3aae52257b6f513794e9a60c"
+  }
+}

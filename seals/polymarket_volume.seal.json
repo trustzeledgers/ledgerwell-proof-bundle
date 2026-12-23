@@ -1,0 +1,15 @@
+{
+  "data": "seals/polymarket_history.json (200 resolved binary markets)",
+  "name": "polymarket_floor_gate",
+  "prediction": {
+    "axis": "w = market volume (USD), value = (p_final - y)^2",
+    "expectation": "P4 detects residual structure on this naive axis (validity false) OR a data floor is certified; the engine's route is recorded as returned, not reinterpreted.",
+    "model": "A/w + B floor",
+    "taus": [
+      0.3,
+      0.5
+    ]
+  },
+  "sealed_at": "2026-12-23T13:44:27Z",
+  "sha256": "92e35af03f1531631b4fac113ac9614b5edb201e52a1b15779f915c068ebd551"
+}

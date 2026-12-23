@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ledgerwell.local/schema/proof-bundle-v1.json",
+  "title": "LedgerWell proof bundle seal and receipt",
+  "$defs": {
+    "seal": {
+      "type": "object",
+      "required": ["name", "sealed_at", "sha256"],
+      "properties": {
+        "name": {"type": "string"},
+        "sealed_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "data": {"type": "string"},
+        "prediction": {"type": ["object", "string"]}
+      },
+      "additionalProperties": true
+    },
+    "engine": {
+      "type": "object",
+      "required": ["rail", "version"],
+      "properties": {
+        "rail": {"type": "string"},
+        "version": {"type": "string"},
+        "lean_commit": {"type": "string"},
+        "modules": {"type": "integer"}
+      },
+      "additionalProperties": true
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "verdict": {"type": "string",
+                    "enum": ["RESOLVED", "CRITICAL-POINT", "CERTIFIED-NO", "CALIBRATE", "SPEND", "THRESHOLD-REQUIRED"]},
+        "floor_boundary": {"type": "string",
+                           "enum": ["OK", "NO-RECEIPT", "P4-REFUSED", "FLOOR-AT-ZERO", "CI-NEGATIVE"]},
+        "floor_validity": {"type": "string"},
+        "anti_tbc_separates": {"type": "boolean"},
+        "B_ci": {"type": "array", "items": {"type": ["number", "null"]}, "minItems": 2, "maxItems": 2},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "receiptPayload": {
+      "type": "object",
+      "required": ["kind", "name", "created", "engine", "result", "provenance"],
+      "properties": {
+        "kind": {"const": "ledgerwell-engine-receipt"},
+        "name": {"type": "string"},
+        "created": {"type": "string"},
+        "engine": {"$ref": "#/$defs/engine"},
+        "seal": {"type": ["object", "null"],
+                 "properties": {"file": {"type": "string"}, "sha256": {"$ref": "#/$defs/hash"}}},
+        "result": {"$ref": "#/$defs/result"},
+        "provenance": {"type": "string",
+                       "enum": ["sealed-rail-run", "unsealed-transcript", "attested-commitments"]},
+        "source": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "receipt": {
+      "type": "object",
+      "required": ["receipt", "signature"],
+      "properties": {
+        "receipt": {"$ref": "#/$defs/receiptPayload"},
+        "signature": {
+          "type": "object",
+          "required": ["alg", "key", "sig_hex"],
+          "properties": {
+            "alg": {"const": "Ed25519"},
+            "key": {"type": "string"},
+            "sig_hex": {"type": "string", "pattern": "^[0-9a-f]{128}$"}
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [{"$ref": "#/$defs/seal"}, {"$ref": "#/$defs/receipt"}]
+}

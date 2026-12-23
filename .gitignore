@@ -1,0 +1,10 @@
+# Secret material: never commit
+*.key
+*.pem
+*private*
+.env
+__pycache__/
+
+# The invariant-audit artifacts are public evidence, not secrets: keep them
+!seals/rwa_private_audit.seal.json
+!receipts/rwa_private_audit.receipt.json

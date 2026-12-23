@@ -1,0 +1,51 @@
+{
+  "receipt": {
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "name": "polymarket_volume",
+    "provenance": "sealed-rail-run",
+    "result": {
+      "A": 11.334084021392796,
+      "B": 0.039342340489457756,
+      "B_ci": [
+        0.0252982633871565,
+        0.05313844052578505
+      ],
+      "anti_tbc_separates": true,
+      "convertible_fraction": 0.017047260483726078,
+      "engine_version": "0.1.3",
+      "estimand": "Polymarket resolved binary squared error vs market volume (USD, n=196)",
+      "floor_boundary": "NO-RECEIPT",
+      "floor_validity": "real (structureless residual)",
+      "input_sha256": "0490b980cb3f9f8bf7ac9c325beb8f5b139f729e388749105e4a30fa290604aa",
+      "n": 196,
+      "notes": [
+        "anti-TBC: fitted A 11.33 sits above the shuffle-null gate (-0.5496 + 2x3.901)",
+        "P4 floor-validity: real (structureless residual) - residual-structure z=1.28 (uncertain>4, false>6); B window-drift ratio=2.42 (context only, not a trigger)",
+        "floor boundary: NO-RECEIPT"
+      ],
+      "predicted_B": null,
+      "sqrtB": 0.19834903702679718,
+      "verdict": "RESOLVED"
+    },
+    "seal": {
+      "file": "seals/polymarket_volume.seal.json",
+      "sha256": "92e35af03f1531631b4fac113ac9614b5edb201e52a1b15779f915c068ebd551"
+    },
+    "source": {
+      "raw_result_sha256": "812016f3e5b5393efc591e5a1b1eaac3fab2610369494f8a82d0cc0552985d96",
+      "result": "seals/polymarket_floor_gate.result.json: taus.0.3.result"
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "c1ffa5f287243db801e4b6780427a904083f90fe20f15176035451f5ee68f889199fcefdd2165ec5720be7d23fb84691eb80a17adc04fa26b403adbb4ffe6b02"
+  }
+}

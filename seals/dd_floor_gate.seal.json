@@ -1,0 +1,17 @@
+{
+  "data": "seals/rwa_drawdown_rows.json (DefiLlama pool TVL history, 180d window)",
+  "name": "dd_floor_gate",
+  "prediction": {
+    "axis": "w = current TVL (USD), y = 180d max TVL drawdown (fraction)",
+    "calls": [
+      "tbill floor",
+      "credit floor",
+      "credit floor with predicted_B = tbill B"
+    ],
+    "expectation": "Drawdown falls with pool size if liquidity absorbs shocks; P4 decides whether the residual is structureless. The cross-family call tests whether credit shares the T-bill floor.",
+    "model": "A/w + B floor",
+    "tau": 0.5
+  },
+  "sealed_at": "2026-12-23T14:28:38Z",
+  "sha256": "494466bfd54b78cff6196e47f5fde20cdf9c393d3692cf156e85afca0eb6624f"
+}

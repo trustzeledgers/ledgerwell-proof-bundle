@@ -1,0 +1,79 @@
+{
+  "receipt": {
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "name": "rwa_yield_stability",
+    "provenance": "sealed-rail-run",
+    "result": {
+      "credit": {
+        "A": -172.7003563321033,
+        "B": 0.038943847093385636,
+        "B_ci": [
+          0.022479042109536676,
+          0.061032509117781845
+        ],
+        "anti_tbc_separates": false,
+        "convertible_fraction": -0.004430809163975238,
+        "engine_version": "0.1.3",
+        "estimand": "tokenized credit pool APY variance (sigma^2) vs TVL (DefiLlama snapshot)",
+        "floor_boundary": "NO-RECEIPT",
+        "floor_validity": "real (structureless residual)",
+        "input_sha256": "e5f3bf914ec22be7d23f4f9105196d65b11a1f9a88eab862def0b6b7629b5ed0",
+        "n": 68,
+        "notes": [
+          "anti-TBC: fitted A -172.7 sits below the shuffle-null gate (-36.78 + 2x507.7)",
+          "P4 floor-validity: real (structureless residual) - residual-structure z=0.47 (uncertain>4, false>6); B window-drift ratio=2.05 (context only, not a trigger)",
+          "floor boundary: NO-RECEIPT"
+        ],
+        "predicted_B": null,
+        "sqrtB": 0.1973419547217105,
+        "verdict": "CERTIFIED-NO"
+      },
+      "outcome": "DISAGREE kept: both families read P4-real and both fail anti-TBC separation",
+      "sealed_expectation": "T-bill P4-valid vs credit P4-false",
+      "tbill": {
+        "A": -3085.409982347798,
+        "B": 0.13418790547611095,
+        "B_ci": [
+          0.0006891769151475877,
+          0.3144340175607882
+        ],
+        "anti_tbc_separates": false,
+        "convertible_fraction": -0.002477739843962577,
+        "engine_version": "0.1.3",
+        "estimand": "tokenized tbill pool APY variance (sigma^2) vs TVL (DefiLlama snapshot)",
+        "floor_boundary": "NO-RECEIPT",
+        "floor_validity": "real (structureless residual)",
+        "input_sha256": "5851fd505fed3d3638e3e4d8c2dbc9ac8edcb01c84f0fa287de9101a25af01d4",
+        "n": 23,
+        "notes": [
+          "anti-TBC: fitted A -3085 sits below the shuffle-null gate (-520.3 + 2x3763)",
+          "P4 floor-validity: real (structureless residual) - residual-structure z=-0.54 (uncertain>4, false>6); B window-drift ratio=1.62 (context only, not a trigger)",
+          "floor boundary: NO-RECEIPT"
+        ],
+        "predicted_B": null,
+        "sqrtB": 0.36631667376207566,
+        "verdict": "CERTIFIED-NO"
+      }
+    },
+    "seal": {
+      "file": "seals/rwa_yield_stability.seal.json",
+      "sha256": "143eb30348889eb935a964a4814179b408eef06a4d6c53ce51da545024cddcf7"
+    },
+    "source": {
+      "raw_result_sha256": "4d4bbc0c660714887f6d39e1a878a31a76f32d4b1ce9242c336bbd35389bca76",
+      "result": "seals/rwa_floor_gate.result.json: families.*.result"
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "fe473214afe2b96ffec925bcc584b06b1bdc7320fe189982d35c9e810d617cb4d517ac18cf0cae13af0c4b390cada4072b8dfa8b762e82d2796171895872d50b"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "receipt": {
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "name": "manifold_bettors",
+    "not_machine_verifiable": true,
+    "provenance": "unsealed-transcript",
+    "result": {
+      "B": 0.08656,
+      "B_ci": [
+        0.07496,
+        0.09776
+      ],
+      "anti_tbc_separates": true,
+      "floor_boundary": "NO-RECEIPT",
+      "floor_validity": "false (residual carries recoverable structure)",
+      "n": 999,
+      "notes": [
+        "P4 false: residual-structure z=10.41; B window-drift ratio=7.10 (context only)"
+      ],
+      "sqrtB": 0.29421,
+      "verdict": "CALIBRATE"
+    },
+    "seal": null,
+    "source": {
+      "raw_result_sha256": "8a11b367b8d62a549f45934da920d32ae7178d1984e74c7e25c01cb3b054ef52",
+      "result": "conversation output of rail_floor.py on seals/market_floor.csv (no saved raw result)"
+    },
+    "why_no_seal": "the run was executed before a seal existed for this axis; no pre-run hash can be honestly produced now"
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "ad0318a1ada60e66db984be6fdb21c7996a34faa6f6666f30606abba6122b5fd953628c1b103d26d10a655272319f00cdda34540d303f28890c3e9db7979030c"
+  }
+}

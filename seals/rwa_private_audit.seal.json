@@ -1,0 +1,22 @@
+{
+  "aggregates_committed": [
+    "collateral_ratio",
+    "top_borrower_concentration",
+    "liquidity_buffer"
+  ],
+  "commitments": {
+    "collateral_ratio": "f70a1bb856169fab635c9f9717bd99aed2afb0d89d9ce8acf4f1821d16f29141",
+    "liquidity_buffer": "50433fc6f2144846626ff2f3a366569a004368f5273b77b0a5ff78074a58bc95",
+    "top_borrower_concentration": "41b538e28fabe424dc95914a2a9ecd56049a93fdd7dfe77c905aa27278208ed7"
+  },
+  "custody": "salts and values are held outside the bundle; opening is selective disclosure, not zero-knowledge",
+  "issuer": "synthetic demo issuer (no real borrower data, no PII)",
+  "name": "rwa_private_audit",
+  "policy": {
+    "collateral_ratio": ">= 1.20",
+    "liquidity_buffer": ">= 0.08",
+    "top_borrower_concentration": "<= 0.25"
+  },
+  "sealed_at": "2026-12-23T14:39:05Z",
+  "sha256": "8d638459ecc6384e4266b2041ea2e2b4d2c3e561bc4c9cd835518552f9d8c4a0"
+}

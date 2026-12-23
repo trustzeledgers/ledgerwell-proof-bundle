@@ -1,0 +1,44 @@
+{
+  "data": "seals/llama_pools.json (DefiLlama yields snapshot, public API)",
+  "name": "rwa_floor_gate",
+  "prediction": {
+    "axis": "w = pool TVL (USD), y = sigma^2 (30d APY std squared)",
+    "expectation": "The structural claim under test: T-bill pools read P4-valid while private-credit pools read P4-false. The engine's verdict is recorded as returned, per family.",
+    "families": {
+      "credit": [
+        "maple",
+        "centrifuge",
+        "goldfinch",
+        "truefi",
+        "clearpool",
+        "credix",
+        "huma",
+        "secured-finance",
+        "alloy",
+        "defactor",
+        "credbull",
+        "sturdy",
+        "arbor",
+        "midas"
+      ],
+      "tbill": [
+        "ondo-yield-assets",
+        "superstate",
+        "franklin",
+        "backed",
+        "openeden",
+        "hashnote",
+        "matrixdock",
+        "mountain",
+        "usual",
+        "resolv"
+      ]
+    },
+    "model": "A/w + B floor",
+    "taus": [
+      0.3
+    ]
+  },
+  "sealed_at": "2026-12-23T14:08:26Z",
+  "sha256": "143eb30348889eb935a964a4814179b408eef06a4d6c53ce51da545024cddcf7"
+}

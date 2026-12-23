@@ -1,0 +1,15 @@
+{
+  "data": "seals/market_data.json (999 resolved binary markets)",
+  "name": "manifold_volume_gate",
+  "prediction": {
+    "axis": "w = market volume (USD-like), value = (p - y)^2",
+    "expectation": "If the Manifold P4-false reading was the axis (bettors, low w resolution), the volume axis reads P4-real like Polymarket. If it was the venue, P4 stays false. Either outcome is recorded as returned.",
+    "model": "A/w + B floor",
+    "taus": [
+      0.3,
+      0.5
+    ]
+  },
+  "sealed_at": "2026-12-23T13:50:09Z",
+  "sha256": "be5d59337745cd431edfb7cea249cf61ae8b850009a48e3e10f02d2ff35743ef"
+}

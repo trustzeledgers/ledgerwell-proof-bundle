@@ -1,0 +1,12 @@
+{
+  "data": "seals/peg_rows.json (DefiLlama stablecoins + historical prices, 12 weekly samples)",
+  "name": "peg_floor_gate",
+  "prediction": {
+    "axis": "w = circulating supply (USD), y = rms peg deviation squared",
+    "expectation": "A certifiable peg floor (P4-valid) if deviations are structureless; a NO-RECEIPT / CALIBRATE if the residual carries structure (regime breaks, issuance cliffs).",
+    "model": "A/w + B floor",
+    "tau": 0.005
+  },
+  "sealed_at": "2026-12-23T14:10:18Z",
+  "sha256": "255edf13730b49c82895605aaa4113ed3af7b4e6b5a44d8143b36d0bf2215d7e"
+}

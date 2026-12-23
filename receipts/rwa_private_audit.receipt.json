@@ -1,0 +1,49 @@
+{
+  "receipt": {
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "limits": "third parties verify the signature and commitments, not the bounds themselves; bounds are the issuer's attestation",
+    "name": "rwa_private_audit",
+    "not_zero_knowledge": true,
+    "provenance": "attested-commitments",
+    "result": {
+      "invariants": {
+        "collateral_ratio": {
+          "attested": "PASS",
+          "commitment": "f70a1bb856169fab635c9f9717bd99aed2afb0d89d9ce8acf4f1821d16f29141",
+          "policy_bound": ">= 1.20"
+        },
+        "liquidity_buffer": {
+          "attested": "PASS",
+          "commitment": "50433fc6f2144846626ff2f3a366569a004368f5273b77b0a5ff78074a58bc95",
+          "policy_bound": ">= 0.08"
+        },
+        "top_borrower_concentration": {
+          "attested": "PASS",
+          "commitment": "41b538e28fabe424dc95914a2a9ecd56049a93fdd7dfe77c905aa27278208ed7",
+          "policy_bound": "<= 0.25"
+        }
+      },
+      "verdict": "ATTESTED (issuer-signed boundary checks over committed aggregates)"
+    },
+    "seal": {
+      "file": "seals/rwa_private_audit.seal.json",
+      "sha256": "8d638459ecc6384e4266b2041ea2e2b4d2c3e561bc4c9cd835518552f9d8c4a0"
+    },
+    "source": {
+      "raw_result_sha256": "6285198c8418bf2e9b17d137f3bf9545a576a7a68f51102df3d83077887a03df",
+      "result": "synthetic demo built in this session"
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "3e082e4df3884cc18b4125d4b7fd733cbd76c852e3d998b6005bed256093e3ec21aa1b75a347d05ba4b071927ecfbe92840f901d5a7a7b52baa77d7cda0a2403"
+  }
+}

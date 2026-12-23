@@ -1,0 +1,29 @@
+{
+  "receipt": {
+    "axis_substitution": "unique trader counts are not in the pulled data; w = price-observation count (activity proxy)",
+    "created": "2026-12-23T14:39:05Z",
+    "engine": {
+      "lean_commit": "34da48e5c2844d72c513dea0126173f780808f6f",
+      "modules": 73,
+      "rail": "scrv-ace-full",
+      "version": "0.1.3"
+    },
+    "kind": "ledgerwell-engine-receipt",
+    "name": "polymarket_activity",
+    "provenance": "sealed-rail-run",
+    "result": {},
+    "seal": {
+      "file": "seals/polymarket_activity.seal.json",
+      "sha256": "70153918ea34373b5e5a34bbeaa7a67bb3a60c4e9a6387d93ae96f0fe189d127"
+    },
+    "source": {
+      "raw_result_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": "seals/polymarket_points.result.json: result"
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "key": "keys/prod_root_v1.pub",
+    "sig_hex": "19f7eb1aae0585fc82a0e57543f9b3903af641e21a80e376bb434c0b25ff1ed394d591ef951809e1ae601ffdd4ba50cdf283acc210c140c17618a5581a4a8809"
+  }
+}
