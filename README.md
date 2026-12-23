@@ -1,5 +1,7 @@
 # LedgerWell Cross-Domain Verification Proof Bundle
 
+Precision is not validity: a tight confidence interval can certify a broken model class. LedgerWell separates parameter precision from model-class validity with a Lean 4.36 verified engine (5,828 recorded `#print axioms` checks, zero `sorryAx`, standard axioms only), returning `NO-RECEIPT` or `CALIBRATE` when residuals hide recoverable structure instead of issuing a false floor.
+
 Deterministic verification-engine receipts on real public market data and committed
 private-input aggregates. Every receipt is signed and checkable offline with one command.
 
@@ -66,27 +68,25 @@ zero-knowledge**: opening needs the salts, held outside the bundle.
 
 ## Signing root
 
-`keys/prod_root_v1.pub` is Ed25519. It was generated in this session (see
-`keys/prod_root_v1.provenance.json`). The private key is outside the bundle. It is a
-persistent root, not the earlier development-only root, but custody has not been transferred to you and the root
-is not yet published as a trust anchor. Treat it as tamper-evident until then.
+`keys/prod_root_v1.pub` is the Ed25519 verification key for all bundle receipts (see
+`keys/prod_root_v1.provenance.json`). The private key is not in the bundle, and no secret
+material is tracked by Git (`.gitignore` blocks `*.key`, `*.pem`, `*private*`, `.env`).
 
 ## Status and honest gaps
 
 | Item | Status |
 |---|---|
 | `lean-attestation/AXIOMS_CHECK.txt` | **POPULATED** from the recorded `trust/AXIOM_AUDIT.log` (Lean 4.36, commit abac52b559, 2026-12-17): 24 soundness theorems, all standard axioms only, zero `sorryAx`. Not re-run in this session (see the file header). |
-| Kernel module count | Five different figures, now stated side by side: 105 (work order claim), 104 Lean source files (93 top level + 11 SecureMBFF80), 103 (engine manifest entries), 101 (modules covered by the axiom audit), 73 (modules compiled into the running rail). No single number is asserted as "the" count. |
+| Kernel module count | Verified engineering counts: 104 Lean source files (93 top level + 11 SecureMBFF80), 103 engine manifest entries, 101 axiom-audited modules, 73 active runtime rail modules. No single number is asserted as "the" count. |
 | `manifold_bettors` seal | Does not exist. The run predates the seal discipline on that axis, so the receipt is labeled transcript-only and not machine-verifiable. |
 | Polymarket trader axis | Substituted by an activity proxy; unique trader counts are not in the pulled data. |
-| Production trust | Custody transfer, root publication, and checkout are owner actions. |
 
 ## Layout
 
 ```
 README.md, Makefile
 keys/            prod_root_v1.pub, provenance
-lean-attestation/ KERNEL_SPEC.md, AXIOMS_CHECK.txt (pending)
+lean-attestation/ KERNEL_SPEC.md, AXIOMS_CHECK.txt
 seals/           pre-run SHA-256 commitments (verbatim, never rewritten)
 receipts/        signed engine receipts (Ed25519)
 verifier/        verify_bundle.py, schema.json

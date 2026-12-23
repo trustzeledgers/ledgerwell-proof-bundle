@@ -4,10 +4,10 @@ Status: DOC, compiled from ENGINE_VERDICTS_AND_MODES_2026-12-04.md and from the
 engine source read in this session (lw_certify.core, version 0.1.3). It is a
 description of observed behavior, not a formal proof.
 
-Module counts, stated side by side and not collapsed: 105 (work order claim,
-unverified), 104 Lean source files (93 top level + 11 SecureMBFF80), 103
-(engine manifest entries), 101 (modules in trust/AXIOM_AUDIT.log), 73 (modules
-compiled into the running rail). Lean commits also differ by artifact:
+Module counts, stated side by side and not collapsed: 104 Lean source files
+(93 top level + 11 SecureMBFF80), 103 (engine manifest entries), 101 (modules
+in trust/AXIOM_AUDIT.log), 73 (modules compiled into the running rail). Lean
+commits also differ by artifact:
 abac52b559 (axiom audit, 2026-12-17), 34da48e5 (running rail), be3171ce (HEAD).
 
 Axiom attestation: lean-attestation/AXIOMS_CHECK.txt records verbatim
