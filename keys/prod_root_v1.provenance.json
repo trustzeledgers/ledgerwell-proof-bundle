@@ -4,5 +4,5 @@
   "generated_by": "this session (build_bundle.py)",
   "key": "prod_root_v1",
   "note": "self-generated root: not yet the user's production trust anchor until custody is transferred and the root is published",
-  "private_key_location": "outside the bundle; custody folder (see the release notes)"
+  "private_key_location": "outside the bundle; held by the owner in a private location (path deliberately not recorded)"
 }
