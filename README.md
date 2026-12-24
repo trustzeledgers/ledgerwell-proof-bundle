@@ -1,4 +1,4 @@
-[![Glama MCP server](https://glama.ai)](https://glama.ai)
+[![Glama MCP server](https://glama.ai)](https://glama.ai)\n\n[![Open VSX Version](https://shields.io)](https://open-vsx.org)
 
 # LedgerWell Cross-Domain Verification Proof Bundle
 
@@ -93,3 +93,4 @@ seals/           pre-run SHA-256 commitments (verbatim, never rewritten)
 receipts/        signed engine receipts (Ed25519)
 verifier/        verify_bundle.py, schema.json
 ```
+\n\nPublished by **Ledgerwell Verification Services PLC**.
