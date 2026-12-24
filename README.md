@@ -1,3 +1,5 @@
+[![Glama MCP server](https://glama.ai)](https://glama.ai)
+
 # LedgerWell Cross-Domain Verification Proof Bundle
 
 Precision is not validity: a tight confidence interval can certify a broken model class. LedgerWell separates parameter precision from model-class validity with a Lean 4.36 verified engine (5,828 recorded `#print axioms` checks, zero `sorryAx`, standard axioms only), returning `NO-RECEIPT` or `CALIBRATE` when residuals hide recoverable structure instead of issuing a false floor.
