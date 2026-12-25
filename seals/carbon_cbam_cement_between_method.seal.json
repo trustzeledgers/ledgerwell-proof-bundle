@@ -1,0 +1,15 @@
+{
+  "custody": "sanitized public release of an exactly recorded, production-signed certificate; raw private/project inputs are held outside the bundle",
+  "data": "sanitized public carbon-registry certificate commitment; no named projects, no developers, no local paths, no proprietary solver code, no PII",
+  "issuer": "Ledgerwell Verification Services PLC",
+  "name": "carbon_cbam_cement_between_method",
+  "pre_run_seal": false,
+  "seal_kind": "public-evidence-commitment",
+  "sealed_at": "2026-12-25T00:00:00Z",
+  "sha256": "187757bbc8fccf37a76dabb6487e1cb3dae4668f73c2a0c753ed679301202419",
+  "source_attested_at": "2026-09-02T21:48:40Z",
+  "source_commitment_sha256": "7ba917e972fe0dc18d9a2f1d9e22ca5145c1f94252f0cb4a963ffe35dd109fef",
+  "source_input_sha256": "",
+  "source_verdict": "RESOLVED",
+  "source_verdict_tier": "DEMONSTRATED"
+}

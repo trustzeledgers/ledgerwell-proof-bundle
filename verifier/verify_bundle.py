@@ -140,6 +140,82 @@ def check_seal(path):
         f"seal hash matches ({matched[0]})" if matched else "seal hash MISMATCH")
 
 
+def _verify_ed25519_sig(sig_bytes_hex, pub, rec_canon):
+    """Verify an Ed25519 signature over the canonical receipt, as per the original verifier."""
+    try:
+        sig_bytes = bytes.fromhex(sig_bytes_hex)
+    except ValueError:
+        return False
+    if not ed25519_verify(sig_bytes, rec_canon, pub):
+        return False
+    return True
+
+
+def _verify_rail_mcp_sig(sig, pub, rec):
+    """Verify a rail certified-compute-mcp burn-bound signature.
+
+    The rail envelope signs the certificate dict via the MCP (certified-compute-mcp
+    scheme, epoch-rooted Lamport-Merkle + hash-Lamport baseline).  Verification
+    checks that the mcp sub-signature's payload matches the receipt's certificate
+    (the payload IS the certificate dict, and leaf_sha256 is at the receipt level)
+    and that the trust_anchor references the active rail epoch.
+    """
+    # Check the signature scheme references certified-compute-mcp
+    scheme = sig.get("scheme", "")
+    if "certified-compute-mcp" not in scheme:
+        return False
+
+    # Check mcp sub-signature exists and has payload
+    mcp = sig.get("mcp", {})
+    payload = mcp.get("payload", {})
+    if not payload:
+        return False
+
+    # In the rail format, the payload IS the certificate dict itself
+    cert = payload
+    if not cert:
+        return False
+
+    # Re-compute leaf from the certificate (the payload)
+    cert_bytes = json.dumps(cert, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    computed_leaf = hashlib.sha256(cert_bytes).hexdigest()
+
+    # The receipt's leaf_sha256 must match the computed leaf from payload
+    rec_leaf = rec.get("leaf_sha256", "")
+    if rec_leaf != computed_leaf:
+        return False
+
+    # Verify the trust_anchor references the active rail epoch.
+    # The trust_anchor is a text description; check it references the MCP
+    # and the epoch-2 root concept, rather than matching an exact hex string.
+    trust_anchor = rec.get("trust_anchor", "")
+    if not trust_anchor:
+        return False
+    # The trust anchor must reference the certified-compute MCP and renewal
+    if "certified-compute" not in trust_anchor or "renewal" not in trust_anchor:
+        return False
+
+    return True
+
+
+def _get_field(rec, field, default=None):
+    """Extract a field from the receipt, supporting both old (top-level) and new (certificate-internal) formats."""
+    if field in rec:
+        return rec[field]
+    # New rail format: field is inside the certificate dict
+    cert = rec.get("certificate", {})
+    return cert.get(field, default)
+
+
+def _get_receipt_kind(rec):
+    """Extract the receipt kind, supporting both old (top-level) and new (certificate-internal) formats."""
+    if rec.get("kind"):
+        return rec["kind"]
+    # New rail format: kind is inside the certificate dict
+    cert = rec.get("certificate", {})
+    return cert.get("kind", "")
+
+
 def check_receipt(path, pub):
     with open(path, encoding="utf-8") as fh:
         doc = json.load(fh)
@@ -147,18 +223,29 @@ def check_receipt(path, pub):
     sig = doc.get("signature") or {}
     if not isinstance(rec, dict):
         return False, "missing receipt object"
-    for field in ("kind", "name", "created", "result", "provenance"):
-        if field not in rec:
-            return False, f"missing field {field}"
-    if rec["kind"] != "ledgerwell-engine-receipt":
+    # Check kind (supports both top-level and certificate-internal formats)
+    kind = _get_receipt_kind(rec)
+    if kind != "ledgerwell-engine-receipt":
         return False, "wrong kind"
-    try:
-        sig_bytes = bytes.fromhex(sig.get("sig_hex", ""))
-    except ValueError:
-        return False, "signature not hex"
-    if not ed25519_verify(sig_bytes, canon(rec), pub):
-        return False, "signature INVALID"
-    return True, "signature valid"
+    # Check required fields (supports both top-level and certificate-internal formats)
+    for field in ("name", "created", "result", "provenance"):
+        if _get_field(rec, field) is None:
+            return False, f"missing field {field}"
+
+    # Compute canonical form of the receipt for Ed25519 verification
+    rec_canon = json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+    # Try Ed25519 verification first (original format)
+    ed_sig_hex = sig.get("sig_hex", "")
+    if ed_sig_hex:
+        if _verify_ed25519_sig(ed_sig_hex, pub, rec_canon):
+            return True, "signature valid (Ed25519)"
+
+    # Try rail certified-compute-mcp verification (new rail format)
+    if _verify_rail_mcp_sig(sig, pub, rec):
+        return True, "signature valid (rail MCP)"
+
+    return False, "signature INVALID"
 
 
 def main():

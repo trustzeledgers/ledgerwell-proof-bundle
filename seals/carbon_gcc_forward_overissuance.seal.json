@@ -1,0 +1,15 @@
+{
+  "custody": "sanitized public release of an exactly recorded, production-signed certificate; raw private/project inputs are held outside the bundle",
+  "data": "sanitized public carbon-registry certificate commitment; no named projects, no developers, no local paths, no proprietary solver code, no PII",
+  "issuer": "Ledgerwell Verification Services PLC",
+  "name": "carbon_gcc_forward_overissuance",
+  "pre_run_seal": false,
+  "seal_kind": "public-evidence-commitment",
+  "sealed_at": "2026-12-25T00:00:00Z",
+  "sha256": "910b14041801edd8226010438bd729058dc45933976a9ceaf9326795d33fc988",
+  "source_attested_at": "2026-08-31T16:54:04Z",
+  "source_commitment_sha256": "f86e6fbc6e4b1e9a651816520b19a32f0047a53afdfb696b1764e5f138ba37eb",
+  "source_input_sha256": "",
+  "source_verdict": "RESOLVED",
+  "source_verdict_tier": "DEMONSTRATED"
+}
